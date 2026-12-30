@@ -14,7 +14,7 @@ assets/         — логотипы, обложки, favicon, аудио
 ## Что есть на сайте
 
 - Разделы «О проекте», «Релизы», «Галерея», «Контакты».
-- Релизы «Contra Auroram» (26.07.2026) и «Oblivio Te» (31.08.2026) со ссылками на Spotify, Apple Music, Яндекс Музыку и SoundCloud.
+- Релизы «Contra Auroram» (26.07.2026) и «Oblivio Te» (31.08.2026) со ссылками на Spotify, Apple Music и SoundCloud.
 - Сниппет нового трека «Nigor» (отрывок 3:20–3:40, файл `assets/nigor-snippet.mp3`) с кастомным аудиоплеером в стиле сайта.
 - Переключение языка RU/EN (кнопки в шапке; выбор запоминается в `localStorage`).
   Тексты обеих версий лежат в `script.js` в объекте `translations`, привязка — через атрибуты `data-i18n`, `data-i18n-alt`, `data-i18n-aria`.

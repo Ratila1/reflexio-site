@@ -54,7 +54,6 @@
       'player.play': 'Воспроизвести',
       'player.pause': 'Пауза',
       'player.seek': 'Позиция воспроизведения',
-      'platform.yandex': 'Яндекс Музыка',
 
       'gallery.title': 'Галерея',
       'gallery.contra.alt': '«Contra Auroram», обложка',
@@ -63,12 +62,11 @@
       'gallery.oblivio.cap': 'Oblivio Te, 2026',
       'gallery.nigor.alt': '«Nigor», обложка',
       'gallery.nigor.cap': 'Nigor, 2026',
-      'gallery.mark.alt': 'Логотип Reflexio',
-      'gallery.mark.cap': 'знак проекта',
+      'gallery.open': 'Открыть обложку в полном размере',
+      'lightbox.close': 'Закрыть',
 
       'contacts.title': 'Контакты',
       'contacts.email': 'почта',
-      'contacts.yandex': 'яндекс музыка',
       'contacts.note': 'По вопросам сотрудничества, буков, рецензий и релизов — пишите на почту или в Instagram.'
     },
 
@@ -106,7 +104,6 @@
       'player.play': 'Play',
       'player.pause': 'Pause',
       'player.seek': 'Playback position',
-      'platform.yandex': 'Yandex Music',
 
       'gallery.title': 'Gallery',
       'gallery.contra.alt': '“Contra Auroram” cover art',
@@ -115,12 +112,11 @@
       'gallery.oblivio.cap': 'Oblivio Te, 2026',
       'gallery.nigor.alt': '“Nigor” cover art',
       'gallery.nigor.cap': 'Nigor, 2026',
-      'gallery.mark.alt': 'Reflexio logo',
-      'gallery.mark.cap': 'project mark',
+      'gallery.open': 'Open cover in full size',
+      'lightbox.close': 'Close',
 
       'contacts.title': 'Contact',
       'contacts.email': 'email',
-      'contacts.yandex': 'yandex music',
       'contacts.note': 'For collaborations, bookings, reviews and releases — write to email or Instagram.'
     }
   };
@@ -277,4 +273,58 @@
   durationEl.textContent = formatTime(audio.duration);
   updateLabels();
   updateProgress();
+})();
+
+// Gallery lightbox: open a release cover in full size.
+(function () {
+  var lightbox = document.getElementById('lightbox');
+  if (!lightbox) return;
+
+  var image = lightbox.querySelector('.lightbox__img');
+  var caption = lightbox.querySelector('.lightbox__cap');
+  var closeBtn = lightbox.querySelector('[data-lightbox-close]');
+  var opener = null;
+
+  var syncFromOpener = function () {
+    if (!opener) return;
+    var figure = opener.closest('.plate');
+    var thumb = opener.querySelector('img');
+    var cap = figure ? figure.querySelector('.plate__cap') : null;
+    image.alt = thumb ? thumb.alt : '';
+    caption.textContent = cap ? cap.textContent : '';
+  };
+
+  var open = function (btn) {
+    opener = btn;
+    image.src = btn.getAttribute('data-lightbox');
+    syncFromOpener();
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  };
+
+  var close = function () {
+    lightbox.hidden = true;
+    image.src = '';
+    document.body.style.overflow = '';
+    if (opener) opener.focus();
+    opener = null;
+  };
+
+  document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      open(btn);
+    });
+  });
+
+  closeBtn.addEventListener('click', close);
+  lightbox.addEventListener('click', function (event) {
+    if (event.target === lightbox) close();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !lightbox.hidden) close();
+  });
+  document.addEventListener('reflexio:language', function () {
+    if (!lightbox.hidden) syncFromOpener();
+  });
 })();

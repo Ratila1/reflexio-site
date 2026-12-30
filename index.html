@@ -78,15 +78,8 @@
         <ul class="release__links">
           <li><a href="https://open.spotify.com/artist/05gnnsdgxtvn0FzKIQTnzm" target="_blank" rel="noopener">Spotify</a></li>
           <li><a href="https://music.apple.com/us/artist/reflexio/6800617910" target="_blank" rel="noopener">Apple Music</a></li>
-          <li><a href="https://music.yandex.ru/artist/26215291" target="_blank" rel="noopener" data-i18n="platform.yandex">Яндекс Музыка</a></li>
           <li><a href="https://soundcloud.com/reflexiobm" target="_blank" rel="noopener">SoundCloud</a></li>
         </ul>
-        <div class="spotify-embed">
-          <iframe src="https://open.spotify.com/embed/artist/05gnnsdgxtvn0FzKIQTnzm?utm_source=generator&theme=0"
-                  width="100%" height="152" frameborder="0"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                  loading="lazy" title="Reflexio on Spotify"></iframe>
-        </div>
       </div>
     </div>
 
@@ -102,7 +95,6 @@
         <ul class="release__links">
           <li><a href="https://open.spotify.com/artist/05gnnsdgxtvn0FzKIQTnzm" target="_blank" rel="noopener">Spotify</a></li>
           <li><a href="https://music.apple.com/us/artist/reflexio/6800617910" target="_blank" rel="noopener">Apple Music</a></li>
-          <li><a href="https://music.yandex.ru/artist/26215291" target="_blank" rel="noopener" data-i18n="platform.yandex">Яндекс Музыка</a></li>
           <li><a href="https://soundcloud.com/reflexiobm" target="_blank" rel="noopener">SoundCloud</a></li>
         </ul>
       </div>
@@ -145,20 +137,22 @@
     </div>
     <div class="gallery">
       <figure class="plate">
-        <img src="assets/cover-contra-auroram-sm.jpg" alt="«Contra Auroram», обложка" data-i18n-alt="gallery.contra.alt" loading="lazy">
+        <button type="button" class="plate__open" data-lightbox="assets/cover-contra-auroram.jpg" aria-label="Открыть обложку в полном размере" data-i18n-aria="gallery.open">
+          <img src="assets/cover-contra-auroram-sm.jpg" alt="«Contra Auroram», обложка" data-i18n-alt="gallery.contra.alt" loading="lazy">
+        </button>
         <figcaption class="plate__cap" data-i18n="gallery.contra.cap">Contra Auroram, 2026</figcaption>
       </figure>
       <figure class="plate">
-        <img src="assets/cover-oblivio-te-sm.jpg" alt="«Oblivio Te», обложка" data-i18n-alt="gallery.oblivio.alt" loading="lazy">
+        <button type="button" class="plate__open" data-lightbox="assets/cover-oblivio-te.jpg" aria-label="Открыть обложку в полном размере" data-i18n-aria="gallery.open">
+          <img src="assets/cover-oblivio-te-sm.jpg" alt="«Oblivio Te», обложка" data-i18n-alt="gallery.oblivio.alt" loading="lazy">
+        </button>
         <figcaption class="plate__cap" data-i18n="gallery.oblivio.cap">Oblivio Te, 2026</figcaption>
       </figure>
       <figure class="plate">
-        <img src="assets/cover-nigor-sm.jpg" alt="«Nigor», обложка" data-i18n-alt="gallery.nigor.alt" loading="lazy">
+        <button type="button" class="plate__open" data-lightbox="assets/cover-nigor.jpg" aria-label="Открыть обложку в полном размере" data-i18n-aria="gallery.open">
+          <img src="assets/cover-nigor-sm.jpg" alt="«Nigor», обложка" data-i18n-alt="gallery.nigor.alt" loading="lazy">
+        </button>
         <figcaption class="plate__cap" data-i18n="gallery.nigor.cap">Nigor, 2026</figcaption>
-      </figure>
-      <figure class="plate plate--mark">
-        <img src="assets/logo-white.png" alt="Логотип Reflexio" data-i18n-alt="gallery.mark.alt">
-        <figcaption class="plate__cap" data-i18n="gallery.mark.cap">знак проекта</figcaption>
       </figure>
     </div>
   </section>
@@ -190,10 +184,6 @@
           <span class="contacts__label">soundcloud</span>
           <span class="contacts__value"><a href="https://soundcloud.com/reflexiobm" target="_blank" rel="noopener">Reflexio</a></span>
         </li>
-        <li>
-          <span class="contacts__label" data-i18n="contacts.yandex">яндекс музыка</span>
-          <span class="contacts__value"><a href="https://music.yandex.ru/artist/26215291" target="_blank" rel="noopener">Reflexio</a></span>
-        </li>
       </ul>
       <div class="contacts__note">
         <p data-i18n="contacts.note">По вопросам сотрудничества, буков, рецензий и релизов — пишите на почту или в Instagram.</p>
@@ -207,6 +197,14 @@
   <span>Reflexio © 2026</span>
   <span>ambient black metal</span>
 </footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lightbox__close" data-lightbox-close aria-label="Закрыть" data-i18n-aria="lightbox.close">×</button>
+  <figure class="lightbox__figure">
+    <img class="lightbox__img" src="" alt="">
+    <figcaption class="lightbox__cap"></figcaption>
+  </figure>
+</div>
 
 <script src="script.js"></script>
 </body>
